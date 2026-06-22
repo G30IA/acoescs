@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G30 I.A. - CS Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for alerts area */
+        .alerts-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .alerts-scroll::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5); 
+            border-radius: 4px;
+        }
+        .alerts-scroll::-webkit-scrollbar-thumb {
+            background: rgba(71, 85, 105, 0.8); 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200 p-4 md:p-8 min-h-screen">
+
+    <!-- Header -->
+    <header class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+            <h1 class="text-2xl md:text-3xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="activity" class="text-blue-500 w-8 h-8"></i>
+                G30 I.A. - CS Command Center
+            </h1>
+            <p class="text-slate-400 mt-1">Visão Executiva: Retenção, Expansão e Gargalos Operacionais</p>
+        </div>
+        <div class="bg-slate-800 px-4 py-2 rounded-lg border border-slate-700 flex items-center gap-3">
+            <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+            <span class="text-sm font-medium text-slate-300">Atualizado em tempo real</span>
+        </div>
+    </header>
+
+    <!-- Top KPIs -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <!-- Card 1 -->
+        <div class="bg-slate-800 border border-slate-700 p-6 rounded-xl shadow-lg">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-slate-400 text-sm font-medium mb-1">Taxa de Preenchimento SPICE</p>
+                    <h3 class="text-3xl font-bold text-slate-100">35%</h3>
+                </div>
+                <div class="p-3 rounded-lg bg-rose-500/20">
+                    <i data-lucide="database" class="text-rose-500 w-6 h-6"></i>
+                </div>
+            </div>
+            <div class="mt-4 flex items-center text-sm">
+                <span class="text-rose-400 font-medium">-12%</span>
+                <span class="text-slate-500 ml-2">vs. mês passado</span>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-slate-800 border border-slate-700 p-6 rounded-xl shadow-lg">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-slate-400 text-sm font-medium mb-1">Receita de Expansão (Upsell)</p>
+                    <h3 class="text-3xl font-bold text-slate-100">R$ 6.000</h3>
+                </div>
+                <div class="p-3 rounded-lg bg-emerald-500/20">
+                    <i data-lucide="trending-up" class="text-emerald-500 w-6 h-6"></i>
+                </div>
+            </div>
+            <div class="mt-4 flex items-center text-sm">
+                <span class="text-emerald-400 font-medium">+25%</span>
+                <span class="text-slate-500 ml-2">vs. meta de R$ 10k</span>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-slate-800 border border-slate-700 p-6 rounded-xl shadow-lg">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-slate-400 text-sm font-medium mb-1">Atritos de Handoff (Tel. Sem Fio)</p>
+                    <h3 class="text-3xl font-bold text-slate-100">18</h3>
+                </div>
+                <div class="p-3 rounded-lg bg-amber-500/20">
+                    <i data-lucide="phone-forwarded" class="text-amber-500 w-6 h-6"></i>
+                </div>
+            </div>
+            <div class="mt-4 flex items-center text-sm">
+                <span class="text-emerald-400 font-medium">+5%</span>
+                <span class="text-slate-500 ml-2">chamados devolvidos</span>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-slate-800 border border-slate-700 p-6 rounded-xl shadow-lg">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-slate-400 text-sm font-medium mb-1">Dúvidas Escalonadas à Gestão</p>
+                    <h3 class="text-3xl font-bold text-slate-100">32</h3>
+                </div>
+                <div class="p-3 rounded-lg bg-blue-500/20">
+                    <i data-lucide="users" class="text-blue-500 w-6 h-6"></i>
+                </div>
+            </div>
+            <div class="mt-4 flex items-center text-sm">
+                <span class="text-emerald-400 font-medium">+15%</span>
+                <span class="text-slate-500 ml-2">vs. semana passada</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Charts Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        
+        <!-- Chart 1: Handoff Issues -->
+        <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 lg:col-span-2 shadow-lg">
+            <h3 class="text-lg font-semibold text-slate-100 mb-2">Qualidade do Handoff & Passagem de Bastão</h3>
+            <p class="text-sm text-slate-400 mb-6">Mede os atritos de comunicação ("telefone sem fio") entre Comercial, CS e Técnico.</p>
+            <div class="relative h-72 w-full">
+                <canvas id="handoffChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Chart 2: CRM Integrity -->
+        <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg">
+            <h3 class="text-lg font-semibold text-slate-100 mb-2">Adoção do Pipedrive / SPICE</h3>
+            <p class="text-sm text-slate-400 mb-6">65% das contas possuem falhas na documentação base.</p>
+            <div class="relative h-64 w-full flex justify-center">
+                <canvas id="crmChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Alerts & Actions -->
+        <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg flex flex-col h-96">
+            <h3 class="text-lg font-semibold text-slate-100 mb-4 flex items-center gap-2">
+                <i data-lucide="alert-triangle" class="text-amber-500 w-5 h-5"></i>
+                Radar de Ações Críticas
+            </h3>
+            <div class="flex-1 overflow-y-auto pr-2 alerts-scroll">
+                
+                <!-- Alert 1 -->
+                <div class="flex gap-4 p-4 rounded-lg border border-rose-400/20 bg-rose-400/10 mb-3">
+                    <i data-lucide="shield-alert" class="w-6 h-6 shrink-0 text-rose-400"></i>
+                    <div>
+                        <h4 class="text-sm font-semibold text-rose-400 mb-1">Gargalo de Autonomia (Ferramentas)</h4>
+                        <p class="text-slate-300 text-sm">A equipe relatou 32 dúvidas operacionais básicas (ex: pausar automação do Caixete) escaladas diretamente para a gestão nesta semana.</p>
+                    </div>
+                </div>
+
+                <!-- Alert 2 -->
+                <div class="flex gap-4 p-4 rounded-lg border border-amber-400/20 bg-amber-400/10 mb-3">
+                    <i data-lucide="alert-triangle" class="w-6 h-6 shrink-0 text-amber-400"></i>
+                    <div>
+                        <h4 class="text-sm font-semibold text-amber-400 mb-1">Handoffs Incompletos no Comercial</h4>
+                        <p class="text-slate-300 text-sm">7 novos clientes transferidos do Pipedrive sem o histórico/prints das dores iniciais. CS atuando às cegas.</p>
+                    </div>
+                </div>
+
+                <!-- Alert 3 -->
+                <div class="flex gap-4 p-4 rounded-lg border border-blue-400/20 bg-blue-400/10 mb-3">
+                    <i data-lucide="activity" class="w-6 h-6 shrink-0 text-blue-400"></i>
+                    <div>
+                        <h4 class="text-sm font-semibold text-blue-400 mb-1">Falta de Viés Comercial no Time</h4>
+                        <p class="text-slate-300 text-sm">Apenas 1 tentativa de Upsell registrada pela equipe de CS nos últimos 15 dias. A postura consultiva precisa ser ativada.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Chart 3: Revenue vs Churn -->
+        <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 lg:col-span-2 shadow-lg h-96">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <h3 class="text-lg font-semibold text-slate-100">Expansão de Receita vs. Churn</h3>
+                    <p class="text-sm text-slate-400">Evolução do impacto financeiro do time de CS.</p>
+                </div>
+                <button class="text-sm bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg transition-colors">
+                    Ver Relatório
+                </button>
+            </div>
+            <div class="relative h-[250px] w-full">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Inicializa os ícones do Lucide
+        lucide.createIcons();
+
+        // Configurações globais do Chart.js para tema escuro
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.borderColor = '#334155';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        // Gráfico 1: Handoff (Barras Empilhadas)
+        const ctxHandoff = document.getElementById('handoffChart').getContext('2d');
+        new Chart(ctxHandoff, {
+            type: 'bar',
+            data: {
+                labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+                datasets: [
+                    {
+                        label: 'Handoff com Sucesso',
+                        data: [12, 15, 14, 18],
+                        backgroundColor: '#10b981', // emerald-500
+                    },
+                    {
+                        label: 'Falta de Dados (Comercial)',
+                        data: [8, 6, 9, 4],
+                        backgroundColor: '#f59e0b', // amber-500
+                    },
+                    {
+                        label: 'Retrabalho (Técnico)',
+                        data: [5, 7, 4, 3],
+                        backgroundColor: '#ef4444', // rose-500
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { stacked: true, grid: { display: false } },
+                    y: { stacked: true, border: { display: false } }
+                },
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+                    tooltip: { mode: 'index', intersect: false }
+                }
+            }
+        });
+
+        // Gráfico 2: CRM Integrity (Rosca)
+        const ctxCrm = document.getElementById('crmChart').getContext('2d');
+        new Chart(ctxCrm, {
+            type: 'doughnut',
+            data: {
+                labels: ['Preenchimento Completo', 'Falta Evento Crítico', 'Falta Impacto/Decisão', 'Em Branco/Incompleto'],
+                datasets: [{
+                    data: [35, 25, 20, 20],
+                    backgroundColor: ['#10b981', '#f59e0b', '#f97316', '#ef4444'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '75%',
+                plugins: {
+                    legend: { 
+                        position: 'bottom', 
+                        labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } 
+                    }
+                }
+            }
+        });
+
+        // Gráfico 3: Receita (Área)
+        const ctxRevenue = document.getElementById('revenueChart').getContext('2d');
+        
+        // Criar gradientes
+        const gradExpansao = ctxRevenue.createLinearGradient(0, 0, 0, 300);
+        gradExpansao.addColorStop(0, 'rgba(16, 185, 129, 0.4)');
+        gradExpansao.addColorStop(1, 'rgba(16, 185, 129, 0)');
+
+        const gradChurn = ctxRevenue.createLinearGradient(0, 0, 0, 300);
+        gradChurn.addColorStop(0, 'rgba(239, 68, 68, 0.4)');
+        gradChurn.addColorStop(1, 'rgba(239, 68, 68, 0)');
+
+        new Chart(ctxRevenue, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+                datasets: [
+                    {
+                        label: 'Nova Receita (Upsell)',
+                        data: [4000, 4500, 3800, 5200, 4800, 6000],
+                        borderColor: '#10b981',
+                        backgroundColor: gradExpansao,
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 2,
+                        pointRadius: 3
+                    },
+                    {
+                        label: 'Perda de Receita (Churn)',
+                        data: [2000, 3000, 2500, 4000, 3500, 2800],
+                        borderColor: '#ef4444',
+                        backgroundColor: gradChurn,
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 2,
+                        pointRadius: 3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { 
+                        border: { display: false },
+                        ticks: { callback: function(value) { return 'R$ ' + value; } }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
